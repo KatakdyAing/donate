@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สนับสนุนค่าไก่ทอด 🍗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <img class="channel-logo" src="logo.png" alt="โลโก้ช่อง">
+    <div class="chicken">🍗</div>
+    <h1>สนับสนุนค่าไก่ทอด</h1>
+    <p class="subtitle">เลี้ยงไก่ทอดนักแปลสักชิ้นไหม? ♡</p>
+    <div class="social">
+      <a class="yt-btn" href="https://www.youtube.com/@KatakdyAing" target="_blank" rel="noopener">▶ ติดตามช่อง YouTube</a>
+      <a class="tt-btn" href="https://www.tiktok.com/@katakdy.aing" target="_blank" rel="noopener">🎵 ติดตามช่อง TikTok</a>
+    </div>
+
+    <p class="intro">
+      ขอบคุณที่ชื่นชอบและสนับสนุนงานแปลมอดของเรานะคะ<br>
+      เงินสนับสนุนทุกบาทเป็นกำลังใจให้ทำงานแปลต่อไปค่ะ ✨
+    </p>
+
+    <section class="payment">
+      <h2>💗 PromptPay</h2>
+      <p>สแกน QR Code เพื่อเลี้ยงไก่ทอดได้เลย!</p>
+      <img class="qr" src="promptpay.jpg" alt="QR Code PromptPay">
+    </section>
+
+    <section class="account">
+      <h2>🍗 โอนผ่านธนาคาร</h2>
+      <p>ธนาคาร: <strong>ธนาคารไทยพาณิชย์</strong></p>
+      <p>เลขบัญชี: <strong id="acc-number">302-470283-6</strong>
+        <button class="copy-btn" type="button" onclick="copyAcc()">คัดลอก</button>
+      </p>
+      <p>ชื่อบัญชี: <strong>นางสาว อภิสรา จินดาวงศ์</strong></p>
+    </section>
+
+    <p class="note">
+      การสนับสนุนเป็นไปโดยสมัครใจไม่มีผลต่อการดาวน์โหลดหรือการใช้งานมอดแต่อย่างใดนะคะ 💕
+    </p>
+
+    <div class="thanks">ขอบคุณสำหรับค่าไก่ทอดค่ะ! 🍗✨</div>
+  </main>
+
+  <script>
+    function copyAcc() {
+      var raw = document.getElementById('acc-number').textContent;
+      var num = raw.replace(/[^0-9]/g, ''); // เอาเฉพาะตัวเลข
+      var btn = document.querySelector('.copy-btn');
+      var done = function () {
+        btn.textContent = 'คัดลอกแล้ว ✓';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'คัดลอก'; btn.classList.remove('done'); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback() {
+        var t = document.createElement('textarea');
+        t.value = num; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+    }
+  </script>
+</body>
+</html>
